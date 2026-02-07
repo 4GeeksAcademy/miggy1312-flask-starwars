@@ -1,5 +1,5 @@
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import String, Integer, ForeignKey
+from sqlalchemy import String, Boolean, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
@@ -13,7 +13,7 @@ class User(db.Model):
     password: Mapped[str] = mapped_column(String(80), nullable=False)
     first_name: Mapped[str] = mapped_column(String(50), nullable=True)
     last_name: Mapped[str] = mapped_column(String(50), nullable=True)
-    favorites: Mapped[List["Favorite"]] = relationship(back_populates="user")
+    favorites: Mapped[list["Favorite"]] = relationship(back_populates="user")
 
     def serialize(self):
         return {
@@ -29,7 +29,7 @@ class Planet(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     climate: Mapped[str] = mapped_column(String(80), nullable=True)
-    favorites: Mapped[List["Favorite"]] = relationship(back_populates="planet")
+    favorites: Mapped[list["Favorite"]] = relationship(back_populates="planet")
 
     def serialize(self):
         return {
@@ -44,7 +44,7 @@ class Character(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(120), unique=True, nullable=False)
     gender: Mapped[str] = mapped_column(String(50), nullable=True)
-    favorites: Mapped[List["Favorite"]] = relationship(back_populates="character")
+    favorites: Mapped[list["Favorite"]] = relationship(back_populates="character")
 
     def serialize(self):
         return {
